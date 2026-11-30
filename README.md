@@ -1,0 +1,68 @@
+# WODLens
+
+Application mobile d'aide aux débutants en CrossFit : photographie le tableau du WOD, l'app le décode en français (format, exercices, reps, charges), explique chaque mouvement avec une vidéo et propose des adaptations hiérarchisées par niveau.
+
+## Stack
+
+- React Native + Expo (SDK 58), TypeScript strict
+- Expo Router (routes par fichiers, typed routes)
+- Zod pour la validation du JSON de décodage
+- AsyncStorage pour le cache local (historique, profil, feedback) — glossaire et fiches embarqués, donc consultables hors-ligne
+- expo-camera / expo-image-picker pour le scan
+
+## Lancer
+
+```bash
+npm install
+npm start          # puis scanner le QR code avec Expo Go
+npm run web        # version web de démo
+npm run typecheck  # tsc --noEmit
+npm run lint       # eslint
+```
+
+## Routes
+
+| Route | Écran |
+|---|---|
+| `/` | Accueil + bouton scan + récents |
+| `/scan` | Caméra (expo-camera) ou import galerie |
+| `/analyse/[id]` | Progression de l'analyse en 4 étapes |
+| `/wod/[id]` | WOD décodé (format, exercices dépliables, termes à vérifier) |
+| `/wod/[id]/[slug]` | Fiche exercice : vidéo, adaptations, erreurs courantes |
+| `/glossaire` | 150+ termes avec recherche |
+| `/historique` | WODs scannés (stockage local) |
+| `/profil` | Niveau, compte (V1.1), hors-ligne |
+
+## Architecture du pipeline de décodage
+
+`src/services/decode.ts` : `runPipeline(photoUri)` simule le backend (stub avec WOD JSON
+mocké dans `src/data/mockWod.ts`), valide la sortie avec un schéma Zod (`src/schemas.ts`),
+puis enrichit avec le contenu éditorial local (`src/data/exercices.ts`, `src/data/termes.ts`)
+et persiste dans AsyncStorage.
+
+Pour brancher un vrai backend : remplacer `appelBackendStub` par un appel à la route API
+(vision multimodale → JSON strict), le reste du pipeline (validation Zod, enrichissement,
+cache) reste inchangé. Le cache par hash d'image et le quota gratuit sont à ajouter côté
+backend (V1.1).
+
+## Structure
+
+```
+app/                  routes Expo Router
+  (tabs)/             onglets : accueil, glossaire, historique, profil
+  scan.tsx            prise de vue
+  analyse/[id].tsx    étapes d'analyse
+  wod/[id]/           WOD décodé + fiche exercice
+components/           composants UI (thème sombre, accent orange)
+src/
+  theme.ts            design tokens
+  types.ts            types métier
+  schemas.ts          schéma Zod du JSON WOD
+  data/               termes (150+), exercices (32 fiches), WODs mock
+  services/           decode (pipeline), dictionary, storage, format
+```
+
+## Données mock
+
+Les IDs YouTube dans `src/data/exercices.ts` sont des placeholders : la V1.1 branche une
+base curée de vraies vidéos (< 90 s, FR) avec fallback recherche YouTube.
