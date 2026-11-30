@@ -14,6 +14,7 @@ Application mobile d'aide aux débutants en CrossFit : photographie le tableau d
 
 ```bash
 npm install
+node scripts/make-icons.mjs  # génère les icônes assets/*.png (PNG binaires non commités)
 npm start          # puis scanner le QR code avec Expo Go
 npm run web        # version web de démo
 npm run typecheck  # tsc --noEmit
@@ -58,7 +59,7 @@ src/
   theme.ts            design tokens
   types.ts            types métier
   schemas.ts          schéma Zod du JSON WOD
-  data/               termes (150+), exercices (32 fiches), WODs mock
+  data/               termes (177), exercices (40 fiches), WODs mock
   services/           decode (pipeline), dictionary, storage, format
 ```
 
