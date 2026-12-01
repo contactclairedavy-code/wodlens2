@@ -63,6 +63,33 @@ src/
   services/           decode (pipeline), dictionary, storage, format
 ```
 
+## Backend de décodage (vraie IA)
+
+Le décodage réel passe par un petit serveur local qui proxy la photo vers un modèle de
+vision Mistral (Pixtral) et renvoie un WOD en JSON strict (validé ensuite par Zod côté app) :
+
+```bash
+# 1. Clé API gratuite sur https://console.mistral.ai (La Plateforme → API Keys)
+# 2. Créer un fichier .env à la racine (JAMAIS commité, voir .gitignore) :
+echo 'MISTRAL_API_KEY=ta_cle' > .env
+# 3. Lancer le backend (dans un 2e terminal) :
+node server/decode.mjs        # écoute sur 0.0.0.0:3000
+# 4. Lancer l'app normalement :
+npm start
+```
+
+L'app détecte automatiquement le backend sur le réseau local (même Wi-Fi que le PC,
+port 3000 ouvert). `GET /health` pour vérifier. Le serveur met en cache par hash SHA-256
+de l'image (pas d'appel payant en double). Sans clé / sans serveur, l'app retombe en
+**mode démo** (WOD mock, badge « Mode démo » affiché).
+
+Sans clé, pour tester le chemin HTTP complet : `DECODE_MOCK=1 node server/decode.mjs`.
+
+En production : porter le handler `server/decode.mjs` dans une fonction serverless
+(Vercel / Cloudflare Worker) avec cache persistant et quota par utilisateur, et définir
+`EXPO_PUBLIC_DECODE_API_URL` dans l'app. Le prompt envoie la liste des 40 slugs + 177
+abréviations connues (`server/wodlens-context.json`, régénérable depuis `src/data/`).
+
 ## Données mock
 
 - Les WOD renvoyés par le stub (`src/data/mockWod.ts`) sont réalistes (10-12 exercices).

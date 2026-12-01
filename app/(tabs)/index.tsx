@@ -35,6 +35,7 @@ export default function Accueil() {
             id: "exemple",
             dateScan: new Date().toISOString(),
             photoUri: null,
+            source: "mock",
           });
           await marquerSeed();
           await sauvegarderWod(exemple);

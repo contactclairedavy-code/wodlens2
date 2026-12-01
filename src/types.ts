@@ -92,6 +92,7 @@ export interface WodDecode {
   termes: TermeDecode[];
   texteBrut: string | null;
   confianceMoyenne: number;
+  source: "api" | "mock";
 }
 
 export type TailleTexte = "petit" | "normal" | "grand";

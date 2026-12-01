@@ -1,3 +1,6 @@
+import Constants from "expo-constants";
+import * as FileSystem from "expo-file-system/legacy";
+import { Platform } from "react-native";
 import { MOCK_WOD_JSON, MOCK_WOD_JSON_2 } from "../data/mockWod";
 import { WodJsonBrutSchema } from "../schemas";
 import { ficheOuAlias, trouverTerme } from "./dictionary";
@@ -6,7 +9,7 @@ import { marquerSeed, sauvegarderWod, estSeed } from "./storage";
 import type { WodDecode, WodJsonBrut } from "../types";
 
 export const ETAPES_ANALYSE = [
-  { id: "image", label: "Analyse de l'image" },
+  { id: "image", label: "Lecture de la photo (vision IA)" },
   { id: "termes", label: "Reconnaissance des termes" },
   { id: "videos", label: "Recherche des vidéos" },
   { id: "adaptations", label: "Génération des adaptations" },
@@ -22,21 +25,73 @@ function nouvelId(): string {
   return `wod_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
 }
 
+function backendBaseUrl(): string {
+  const override = process.env.EXPO_PUBLIC_DECODE_API_URL;
+  if (override) return override.replace(/\/$/, "");
+  const hostUri = Constants.expoConfig?.hostUri ?? "";
+  const host = hostUri.split(":")[0] || "localhost";
+  return `http://${host}:3000`;
+}
+
+async function lireImageBase64(uri: string): Promise<{ base64: string; mimeType: string }> {
+  if (Platform.OS === "web") {
+    const resp = await fetch(uri);
+    const blob = await resp.blob();
+    const buf = new Uint8Array(await blob.arrayBuffer());
+    let bin = "";
+    const CHUNK = 0x8000;
+    for (let i = 0; i < buf.length; i += CHUNK) {
+      bin += String.fromCharCode(...buf.subarray(i, i + CHUNK));
+    }
+    return { base64: btoa(bin), mimeType: blob.type || "image/jpeg" };
+  }
+  const base64 = await FileSystem.readAsStringAsync(uri, {
+    encoding: FileSystem.EncodingType.Base64,
+  });
+  return { base64, mimeType: "image/jpeg" };
+}
+
+interface ReponseBackend {
+  wod: WodJsonBrut;
+  source: "api" | "mock";
+}
+
 /**
- * Stub du backend : dans la vraie version, la photo est envoyée à un modèle
- * vision (route API) qui renvoie le JSON brut du WOD. Ici, on simule la
- * latence réseau et on renvoie un WOD d'exemple, en alternance pour varier.
+ * Appelle le backend de décodage (server/decode.mjs sur le réseau local, ou
+ * EXPO_PUBLIC_DECODE_API_URL en prod). Si le backend est indisponible ou en
+ * erreur, retombe sur le WOD mock et marque source = "mock".
  */
-async function appelBackendStub(photoUri: string): Promise<WodJsonBrut> {
-  void photoUri;
-  await delai(900 + Math.random() * 500);
-  const seeded = await estSeed();
-  return seeded ? MOCK_WOD_JSON_2 : MOCK_WOD_JSON;
+async function appelBackend(photoUri: string): Promise<ReponseBackend> {
+  try {
+    const { base64, mimeType } = await lireImageBase64(photoUri);
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 45000);
+    let resp: Response;
+    try {
+      resp = await fetch(`${backendBaseUrl()}/decode`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ imageBase64: base64, mimeType }),
+        signal: controller.signal,
+      });
+    } finally {
+      clearTimeout(timer);
+    }
+    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+    const data = (await resp.json()) as { wod?: WodJsonBrut; mock?: boolean };
+    if (!data.wod || typeof data.wod !== "object") throw new Error("Réponse invalide");
+    return { wod: data.wod, source: data.mock ? "mock" : "api" };
+  } catch (e) {
+    console.warn("Backend IA indisponible, fallback mock:", e);
+    await delai(400);
+    const seeded = await estSeed();
+    return { wod: seeded ? MOCK_WOD_JSON_2 : MOCK_WOD_JSON, source: "mock" };
+  }
 }
 
 export function enrichirWod(
   brut: WodJsonBrut,
-  opts: { id: string; dateScan: string; photoUri: string | null },
+  opts: { id: string; dateScan: string; photoUri: string | null; source: "api" | "mock" },
 ): WodDecode {
   const exercices = brut.exercices.map((e) => {
     const fiche = ficheOuAlias(e.slug, e.raw);
@@ -64,14 +119,15 @@ export function enrichirWod(
     termes,
     texteBrut: brut.texte_brut ?? null,
     confianceMoyenne,
+    source: opts.source,
   };
 }
 
 export class ErreurDecodage extends Error {}
 
 /**
- * Pipeline complet : photo -> modèle vision (stub) -> JSON validé (Zod)
- * -> enrichissement éditorial (fiches locales) -> persistance locale.
+ * Pipeline complet : photo -> backend vision (JSON) -> validation Zod ->
+ * enrichissement éditorial (fiches locales) -> persistance locale.
  * `onEtape` est appelé à chaque étape pour l'écran d'analyse.
  */
 export async function runPipeline(
@@ -83,7 +139,7 @@ export async function runPipeline(
   await delai(650);
 
   onEtape?.("termes", 1);
-  const brut = await appelBackendStub(photoUri);
+  const { wod: brut, source } = await appelBackend(photoUri);
   const valide = WodJsonBrutSchema.safeParse(brut);
   if (!valide.success) {
     throw new ErreurDecodage("Le JSON retourné ne respecte pas le schéma attendu.");
@@ -98,6 +154,7 @@ export async function runPipeline(
     id,
     dateScan: new Date().toISOString(),
     photoUri,
+    source,
   });
   await delai(550);
 

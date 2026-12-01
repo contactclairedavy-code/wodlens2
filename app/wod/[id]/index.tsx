@@ -59,8 +59,12 @@ export default function WodDecodeScreen() {
   return (
     <Screen>
       <Card style={{ gap: spacing.s }}>
-        <View style={{ flexDirection: "row", alignItems: "center", gap: spacing.s }}>
+        <View style={{ flexDirection: "row", alignItems: "center", gap: spacing.s, flexWrap: "wrap" }}>
           <FormatBadge type={wod.format.type} label={formatBadgeLabel(wod.format.type)} />
+          <Chip
+            label={wod.source === "api" ? "Décodé par IA" : "Mode démo (backend IA indisponible)"}
+            couleur={wod.source === "api" ? colors.success : colors.warning}
+          />
           <Text style={{ color: colors.textMuted, fontSize: fontSizes.xs }}>
             Confiance {confiancePct}%
           </Text>

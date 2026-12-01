@@ -1,0 +1,521 @@
+{
+  "slugs": [
+    {
+      "slug": "air-squat",
+      "nomEn": "Air Squat",
+      "nomFr": "Squat sans charge",
+      "alias": [
+        "squat",
+        "air squat",
+        "bodyweight squat"
+      ]
+    },
+    {
+      "slug": "front-squat",
+      "nomEn": "Front Squat",
+      "nomFr": "Squat avant",
+      "alias": [
+        "FS"
+      ]
+    },
+    {
+      "slug": "back-squat",
+      "nomEn": "Back Squat",
+      "nomFr": "Squat arrière",
+      "alias": [
+        "BS",
+        "squat"
+      ]
+    },
+    {
+      "slug": "overhead-squat",
+      "nomEn": "Overhead Squat",
+      "nomFr": "Squat avec barre au-dessus de la tête",
+      "alias": [
+        "OHS"
+      ]
+    },
+    {
+      "slug": "deadlift",
+      "nomEn": "Deadlift",
+      "nomFr": "Soulevé de terre",
+      "alias": [
+        "DL",
+        "soulevé de terre"
+      ]
+    },
+    {
+      "slug": "sumo-deadlift-high-pull",
+      "nomEn": "Sumo Deadlift High Pull",
+      "nomFr": "Soulevé de terre sumo tiré haut",
+      "alias": [
+        "SDHP"
+      ]
+    },
+    {
+      "slug": "power-clean",
+      "nomEn": "Power Clean",
+      "nomFr": "Épaulé debout",
+      "alias": [
+        "PC"
+      ]
+    },
+    {
+      "slug": "hang-clean",
+      "nomEn": "Hang Clean",
+      "nomFr": "Épaulé depuis la position suspendue",
+      "alias": [
+        "HC"
+      ]
+    },
+    {
+      "slug": "squat-clean",
+      "nomEn": "Squat Clean",
+      "nomFr": "Épaulé en squat",
+      "alias": [
+        "SC"
+      ]
+    },
+    {
+      "slug": "clean-and-jerk",
+      "nomEn": "Clean and Jerk",
+      "nomFr": "Épaulé-jeté",
+      "alias": [
+        "C&J",
+        "CJ"
+      ]
+    },
+    {
+      "slug": "snatch",
+      "nomEn": "Snatch",
+      "nomFr": "Arraché",
+      "alias": [
+        "SN"
+      ]
+    },
+    {
+      "slug": "push-press",
+      "nomEn": "Push Press",
+      "nomFr": "Développé avec impulsion",
+      "alias": [
+        "PP"
+      ]
+    },
+    {
+      "slug": "push-jerk",
+      "nomEn": "Push Jerk",
+      "nomFr": "Jeté depuis les épaules",
+      "alias": [
+        "PJ"
+      ]
+    },
+    {
+      "slug": "thruster",
+      "nomEn": "Thruster",
+      "nomFr": "Squat + développé enchaînés",
+      "alias": [
+        "THR"
+      ]
+    },
+    {
+      "slug": "wall-ball",
+      "nomEn": "Wall Ball",
+      "nomFr": "Lancer de ballon au mur",
+      "alias": [
+        "WB"
+      ]
+    },
+    {
+      "slug": "kettlebell-swing",
+      "nomEn": "Kettlebell Swing",
+      "nomFr": "Balancé de kettlebell",
+      "alias": [
+        "KBS",
+        "KB swing"
+      ]
+    },
+    {
+      "slug": "dumbbell-snatch",
+      "nomEn": "Dumbbell Snatch",
+      "nomFr": "Arraché avec haltère",
+      "alias": [
+        "DB snatch"
+      ]
+    },
+    {
+      "slug": "pull-up",
+      "nomEn": "Pull-Up",
+      "nomFr": "Traction",
+      "alias": [
+        "PU",
+        "traction"
+      ]
+    },
+    {
+      "slug": "chest-to-bar",
+      "nomEn": "Chest to Bar",
+      "nomFr": "Traction poitrine à la barre",
+      "alias": [
+        "C2B",
+        "CTB",
+        "CTP"
+      ]
+    },
+    {
+      "slug": "toes-to-bar",
+      "nomEn": "Toes to Bar",
+      "nomFr": "Orteils à la barre",
+      "alias": [
+        "T2B",
+        "TTB"
+      ]
+    },
+    {
+      "slug": "knees-to-elbows",
+      "nomEn": "Knees to Elbows",
+      "nomFr": "Genoux aux coudes",
+      "alias": [
+        "KTE"
+      ]
+    },
+    {
+      "slug": "muscle-up",
+      "nomEn": "Muscle-Up",
+      "nomFr": "Passage de barre / anneaux",
+      "alias": [
+        "MU",
+        "BMU",
+        "RMU"
+      ]
+    },
+    {
+      "slug": "hspu",
+      "nomEn": "Handstand Push-Up",
+      "nomFr": "Pompe en équilibre sur les mains",
+      "alias": [
+        "HSPU"
+      ]
+    },
+    {
+      "slug": "push-up",
+      "nomEn": "Push-Up",
+      "nomFr": "Pompe",
+      "alias": [
+        "pompe"
+      ]
+    },
+    {
+      "slug": "dip",
+      "nomEn": "Dip",
+      "nomFr": "Dips aux barres",
+      "alias": [
+        "dips"
+      ]
+    },
+    {
+      "slug": "burpee",
+      "nomEn": "Burpee",
+      "nomFr": "Burpee",
+      "alias": [
+        "burpee",
+        "bpee"
+      ]
+    },
+    {
+      "slug": "box-jump",
+      "nomEn": "Box Jump",
+      "nomFr": "Saut sur la box",
+      "alias": [
+        "BJ"
+      ]
+    },
+    {
+      "slug": "box-step-up",
+      "nomEn": "Box Step-Up",
+      "nomFr": "Montée sur la box",
+      "alias": [
+        "BSU"
+      ]
+    },
+    {
+      "slug": "double-under",
+      "nomEn": "Double-Under",
+      "nomFr": "Corde à sauter double",
+      "alias": [
+        "DU"
+      ]
+    },
+    {
+      "slug": "run",
+      "nomEn": "Run",
+      "nomFr": "Course à pied",
+      "alias": [
+        "course"
+      ]
+    },
+    {
+      "slug": "row",
+      "nomEn": "Row",
+      "nomFr": "Rameur",
+      "alias": [
+        "ERG",
+        "rameur",
+        "rowing"
+      ]
+    },
+    {
+      "slug": "bike",
+      "nomEn": "Bike",
+      "nomFr": "Vélo d'ergomètre",
+      "alias": [
+        "AB",
+        "assault bike",
+        "echo bike"
+      ]
+    },
+    {
+      "slug": "ski-erg",
+      "nomEn": "Ski Erg",
+      "nomFr": "Ski erg",
+      "alias": [
+        "SKI"
+      ]
+    },
+    {
+      "slug": "ghd-sit-up",
+      "nomEn": "GHD Sit-Up",
+      "nomFr": "Abdominal sur machine GHD",
+      "alias": [
+        "GHD"
+      ]
+    },
+    {
+      "slug": "rope-climb",
+      "nomEn": "Rope Climb",
+      "nomFr": "Grimper à la corde",
+      "alias": [
+        "RC"
+      ]
+    },
+    {
+      "slug": "handstand-walk",
+      "nomEn": "Handstand Walk",
+      "nomFr": "Marche sur les mains",
+      "alias": [
+        "HSW"
+      ]
+    },
+    {
+      "slug": "pistol",
+      "nomEn": "Pistol",
+      "nomFr": "Squat sur une jambe",
+      "alias": [
+        "pistol squat"
+      ]
+    },
+    {
+      "slug": "devils-press",
+      "nomEn": "Devil's Press",
+      "nomFr": "Devil's press",
+      "alias": []
+    },
+    {
+      "slug": "sled-push",
+      "nomEn": "Sled Push",
+      "nomFr": "Pousser le traîneau",
+      "alias": [
+        "sled",
+        "SP"
+      ]
+    },
+    {
+      "slug": "walking-lunge",
+      "nomEn": "Walking Lunge",
+      "nomFr": "Fente marchée",
+      "alias": [
+        "WL",
+        "fente",
+        "lunge"
+      ]
+    }
+  ],
+  "termes": [
+    "WOD",
+    "MetCon",
+    "AMRAP",
+    "AMRAP cap",
+    "EMOM",
+    "OTM",
+    "E2MOM",
+    "E3MOM",
+    "RFT",
+    "For Time",
+    "FT",
+    "Time Cap",
+    "TC",
+    "Tabata",
+    "HIIT",
+    "Chipper",
+    "Ladder",
+    "Couplet",
+    "Triplet",
+    "Complex",
+    "Death by",
+    "I Go You Go",
+    "Partner WOD",
+    "Team WOD",
+    "Synchro",
+    "Benchmark WOD",
+    "Hero WOD",
+    "Girl WOD",
+    "The Open",
+    "Scaling",
+    "Scaled",
+    "RX / Rx",
+    "RX+",
+    "Intermediate",
+    "Masters",
+    "Teens",
+    "Foundations",
+    "Box / Affiliate",
+    "Coach",
+    "Judge",
+    "Rep",
+    "Round",
+    "Set",
+    "Rest",
+    "Score",
+    "Tiebreak",
+    "TB",
+    "Unbroken",
+    "Broken",
+    "Touch and go",
+    "No rep",
+    "For max reps",
+    "BB",
+    "Barbell",
+    "Bumper",
+    "Plate",
+    "Collar",
+    "DL",
+    "SDHP",
+    "PC",
+    "HPC",
+    "SC",
+    "HC",
+    "C&J",
+    "CJ",
+    "Snatch / SN",
+    "PSN",
+    "HSN",
+    "BS",
+    "FS",
+    "OHS",
+    "OH",
+    "PP",
+    "PJ",
+    "SJ",
+    "Thruster / THR",
+    "Cluster",
+    "BP",
+    "KB",
+    "KBS",
+    "KB swing russe",
+    "KB swing américaine",
+    "TGU",
+    "DB",
+    "DB snatch",
+    "Devil's press",
+    "Man maker",
+    "Renegade row",
+    "Farmer's carry / FC",
+    "PU",
+    "C2B / CTP",
+    "T2B / TTB",
+    "KTE",
+    "HKR",
+    "BMU",
+    "MU",
+    "RMU",
+    "Kipping",
+    "Butterfly",
+    "Strict",
+    "HSPU",
+    "HSW",
+    "Wall walk",
+    "Dip",
+    "Ring row",
+    "Push-up",
+    "Pistol",
+    "GHD",
+    "GHD sit-up",
+    "Sit-up / SU",
+    "V-up",
+    "L-sit",
+    "Hollow hold",
+    "DU",
+    "SU",
+    "TU",
+    "Run",
+    "Row / ERG",
+    "Bike",
+    "SkiErg",
+    "Cal",
+    "M",
+    "KM",
+    "BJ",
+    "BJO",
+    "BSU",
+    "WB",
+    "MB",
+    "Burpee",
+    "BFB",
+    "WL",
+    "Bear crawl",
+    "Sled push",
+    "Rope climb / RC",
+    "Legless rope climb",
+    "Pegboard",
+    "LB / lbs",
+    "KG",
+    "%",
+    "1RM",
+    "RM",
+    "PR / PB",
+    "Load",
+    "Rep scheme",
+    "Split",
+    "Pace",
+    "Sprint",
+    "Rig",
+    "Pull-up bar",
+    "Rings",
+    "Parallettes",
+    "Plyo box",
+    "Sled",
+    "Warm-up / WU",
+    "Cool down / CD",
+    "Mobility",
+    "DOMS",
+    "ROM",
+    "Core",
+    "Brace",
+    "Hang",
+    "Power position",
+    "Triple extension",
+    "Lockout",
+    "Front rack",
+    "Hook grip",
+    "Mixed grip",
+    "CrossFit Games",
+    "Semifinals",
+    "Online Qualifier",
+    "Leaderboard",
+    "Video submission",
+    "Whiteboard",
+    "Tableau",
+    "Scaling options",
+    "Standards",
+    "No rep"
+  ]
+}
