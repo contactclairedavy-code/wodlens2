@@ -77,7 +77,7 @@ export function ExerciceCard({
         <View style={{ marginTop: spacing.l, gap: spacing.m }}>
           {fiche ? (
             <>
-              <Text style={{ color: colors.text, fontSize: fontSizes.s, lineHeight: 20 }}>
+              <Text style={{ color: colors.text, fontSize: fontSizes.s, lineHeight: 23 }}>
                 {fiche.description}
               </Text>
               <View style={{ flexDirection: "row", flexWrap: "wrap", gap: spacing.xs }}>
@@ -117,7 +117,7 @@ export function ExerciceCard({
                       </Text>
                       <NiveauChip niveau={a.niveau} />
                     </View>
-                    <Text style={{ color: colors.textMuted, fontSize: fontSizes.xs, lineHeight: 16 }}>
+                    <Text style={{ color: colors.textMuted, fontSize: fontSizes.xs, lineHeight: 18 }}>
                       {a.description}
                     </Text>
                   </View>

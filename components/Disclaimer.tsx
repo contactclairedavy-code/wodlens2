@@ -22,7 +22,7 @@ export function Disclaimer() {
           flex: 1,
           color: colors.textMuted,
           fontSize: fontSizes.xs,
-          lineHeight: 17,
+          lineHeight: 20,
         }}
       >
         WODLens ne remplace pas un coach. Les adaptations sont des suggestions : valide-les

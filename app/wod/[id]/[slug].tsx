@@ -77,7 +77,7 @@ export default function FicheExercice() {
           <Text style={{ color: colors.text, fontSize: fontSizes.l, fontWeight: "800" }}>
             {exercice.raw}
           </Text>
-          <Text style={{ color: colors.warning, fontSize: fontSizes.s, lineHeight: 20 }}>
+          <Text style={{ color: colors.warning, fontSize: fontSizes.s, lineHeight: 23 }}>
             Cet exercice n’est pas encore dans notre dictionnaire de fiches. Demande à ton coach
             une démonstration, ou corrige le texte extrait depuis le WOD décodé.
           </Text>
@@ -118,7 +118,7 @@ export default function FicheExercice() {
       </Card>
 
       <SectionTitre titre="Explication" />
-      <Text style={{ color: colors.text, fontSize: fontSizes.s, lineHeight: 21 }}>
+      <Text style={{ color: colors.text, fontSize: fontSizes.s, lineHeight: 24 }}>
         {fiche.description}
       </Text>
 
@@ -163,7 +163,7 @@ export default function FicheExercice() {
                 <Chip label="ton niveau" couleur={colors.accent} />
               ) : null}
             </View>
-            <Text style={{ color: colors.textMuted, fontSize: fontSizes.xs, lineHeight: 17 }}>
+            <Text style={{ color: colors.textMuted, fontSize: fontSizes.xs, lineHeight: 20 }}>
               {a.description}
             </Text>
           </Card>
@@ -175,7 +175,7 @@ export default function FicheExercice() {
         {fiche.erreurs.map((err) => (
           <View key={err} style={{ flexDirection: "row", gap: spacing.s }}>
             <Ionicons name="close-circle" size={18} color={colors.danger} style={{ marginTop: 1 }} />
-            <Text style={{ color: colors.text, fontSize: fontSizes.s, flex: 1, lineHeight: 19 }}>
+            <Text style={{ color: colors.text, fontSize: fontSizes.s, flex: 1, lineHeight: 22 }}>
               {err}
             </Text>
           </View>

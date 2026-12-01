@@ -69,7 +69,7 @@ export default function Profil() {
                 <Text style={{ color: colors.text, fontSize: fontSizes.m, fontWeight: "700", textTransform: "capitalize" }}>
                   {n.valeur}
                 </Text>
-                <Text style={{ color: colors.textMuted, fontSize: fontSizes.xs, lineHeight: 16 }}>
+                <Text style={{ color: colors.textMuted, fontSize: fontSizes.xs, lineHeight: 18 }}>
                   {n.desc}
                 </Text>
               </View>
@@ -92,7 +92,7 @@ export default function Profil() {
       </Text>
       <Card style={{ padding: spacing.m, flexDirection: "row", gap: spacing.m, alignItems: "center", marginBottom: spacing.xl }}>
         <Ionicons name="cloud-offline-outline" size={22} color={colors.textMuted} />
-        <Text style={{ color: colors.textMuted, fontSize: fontSizes.s, flex: 1, lineHeight: 19 }}>
+        <Text style={{ color: colors.textMuted, fontSize: fontSizes.s, flex: 1, lineHeight: 22 }}>
           Aucun compte requis pour décoder. La création de compte (historique cloud, favoris)
           arrive en V1.1.
         </Text>
@@ -112,7 +112,7 @@ export default function Profil() {
       </Text>
       <Card style={{ padding: spacing.m, flexDirection: "row", gap: spacing.m, alignItems: "center", borderRadius: radius.m }}>
         <Ionicons name="checkmark-circle" size={22} color={colors.success} />
-        <Text style={{ color: colors.textMuted, fontSize: fontSizes.s, flex: 1, lineHeight: 19 }}>
+        <Text style={{ color: colors.textMuted, fontSize: fontSizes.s, flex: 1, lineHeight: 22 }}>
           Le glossaire (150+ termes) et les fiches exercices sont embarqués dans l’app et
           consultables sans réseau.
         </Text>

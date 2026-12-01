@@ -31,10 +31,10 @@ export const radius = {
 } as const;
 
 export const fontSizes = {
-  xs: 12,
-  s: 14,
-  m: 16,
-  l: 20,
-  xl: 26,
-  xxl: 32,
+  xs: 14,
+  s: 16,
+  m: 18,
+  l: 23,
+  xl: 30,
+  xxl: 36,
 } as const;

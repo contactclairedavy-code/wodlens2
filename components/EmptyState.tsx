@@ -22,7 +22,7 @@ export function EmptyState({
           color: colors.textMuted,
           fontSize: fontSizes.s,
           textAlign: "center",
-          lineHeight: 20,
+          lineHeight: 23,
           paddingHorizontal: spacing.l,
         }}
       >

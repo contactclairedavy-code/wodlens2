@@ -39,7 +39,7 @@ export default function Glossaire() {
             <Text style={{ color: colors.accent, fontSize: fontSizes.m, fontWeight: "800" }}>
               {t.abrev}
             </Text>
-            <Text style={{ color: colors.text, fontSize: fontSizes.s, lineHeight: 20 }}>
+            <Text style={{ color: colors.text, fontSize: fontSizes.s, lineHeight: 23 }}>
               {t.signification}
             </Text>
             {t.note ? (

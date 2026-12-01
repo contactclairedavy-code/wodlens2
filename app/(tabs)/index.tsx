@@ -68,10 +68,10 @@ export default function Accueil() {
         <Text style={{ color: colors.accent, fontSize: fontSizes.s, fontWeight: "800", letterSpacing: 1 }}>
           WODLENS
         </Text>
-        <Text style={{ color: colors.text, fontSize: fontSizes.xxl, fontWeight: "800", lineHeight: 38 }}>
+        <Text style={{ color: colors.text, fontSize: fontSizes.xxl, fontWeight: "800", lineHeight: 44 }}>
           Décode le tableau{"\n"}du WOD.
         </Text>
-        <Text style={{ color: colors.textMuted, fontSize: fontSizes.m, lineHeight: 22, marginTop: spacing.s }}>
+        <Text style={{ color: colors.textMuted, fontSize: fontSizes.m, lineHeight: 25, marginTop: spacing.s }}>
           Photographie le tableau de ta box : on t’explique le format, chaque exercice, avec des
           vidéos et des adaptations à ton niveau.
         </Text>

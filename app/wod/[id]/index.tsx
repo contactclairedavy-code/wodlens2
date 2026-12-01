@@ -65,7 +65,7 @@ export default function WodDecodeScreen() {
             Confiance {confiancePct}%
           </Text>
         </View>
-        <Text style={{ color: colors.text, fontSize: fontSizes.l, fontWeight: "700", lineHeight: 26 }}>
+        <Text style={{ color: colors.text, fontSize: fontSizes.l, fontWeight: "700", lineHeight: 30 }}>
           {wod.format.description}
         </Text>
       </Card>
@@ -154,7 +154,7 @@ export default function WodDecodeScreen() {
             <Text style={{ color: colors.text, fontSize: fontSizes.l, fontWeight: "800" }}>
               Corriger le texte extrait
             </Text>
-            <Text style={{ color: colors.textMuted, fontSize: fontSizes.s, lineHeight: 20 }}>
+            <Text style={{ color: colors.textMuted, fontSize: fontSizes.s, lineHeight: 23 }}>
               Recopie le tableau tel qu’il est écrit, pour nous aider à améliorer la lecture.
             </Text>
             <TextInput

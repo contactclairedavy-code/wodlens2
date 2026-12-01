@@ -66,7 +66,7 @@ export default function Scan() {
         <Text style={{ color: colors.text, fontSize: fontSizes.l, fontWeight: "700", textAlign: "center" }}>
           Accorde l’accès à la caméra
         </Text>
-        <Text style={{ color: colors.textMuted, fontSize: fontSizes.s, textAlign: "center", lineHeight: 20 }}>
+        <Text style={{ color: colors.textMuted, fontSize: fontSizes.s, textAlign: "center", lineHeight: 23 }}>
           WODLens a besoin de la caméra pour photographier le tableau du WOD. Tu peux aussi
           importer une photo depuis la galerie.
         </Text>
