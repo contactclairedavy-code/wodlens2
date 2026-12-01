@@ -73,6 +73,7 @@ Règles de décodage :
 - "5 RFT", "3 rounds for time" -> RFT, rounds 5 (ou 3).
 - "21-15-9" -> repScheme [21,15,9] (LADDER si c'est toute la structure).
 - Tabata -> TABATA. Longue liste d'exercices en un seul passage -> CHIPPER.
+- Si AUCUN format n'est écrit sur le tableau (pas d'en-tête AMRAP/EMOM/For Time/RFT/Tabata) : type "AUTRE" et OMets le champ duration (ne devine pas).
 - Chaque ligne d'exercice du tableau -> UN objet dans "exercices", dans l'ordre de lecture.
 - reps : nombre simple ("12 T2B" -> 12), schéma ("21-15-9"), ou unité cardio ("400 m run" -> reps 400, charge "m" ; "15 cal row" -> reps 15, charge "cal").
 - charge : garde l'unité telle quelle ("24 kg", "40 lb", "9 kg", "60 cm box").

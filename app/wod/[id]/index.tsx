@@ -8,10 +8,12 @@ import { Disclaimer } from "../../../components/Disclaimer";
 import { ExerciceCard } from "../../../components/ExerciceCard";
 import { FormatBadge } from "../../../components/FormatBadge";
 import { Screen } from "../../../components/Screen";
-import { formatBadgeLabel } from "../../../src/services/format";
-import { ajouterFeedback, getProfil, trouverWod } from "../../../src/services/storage";
+import { enrichirFormat, formatBadgeLabel } from "../../../src/services/format";
+import { ajouterFeedback, getProfil, mettreAJourWod, trouverWod } from "../../../src/services/storage";
 import { colors, fontSizes, radius, spacing } from "../../../src/theme";
-import type { Niveau, WodDecode } from "../../../src/types";
+import type { Niveau, WodDecode, WodFormatType } from "../../../src/types";
+
+const FORMATS_MANUELS: WodFormatType[] = ["AMRAP", "EMOM", "FOR_TIME", "RFT"];
 
 export default function WodDecodeScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -19,6 +21,8 @@ export default function WodDecodeScreen() {
   const [niveau, setNiveau] = useState<Niveau>("débutant");
   const [correctionOuverte, setCorrectionOuverte] = useState(false);
   const [texte, setTexte] = useState("");
+  const [typeChoisi, setTypeChoisi] = useState<WodFormatType | null>(null);
+  const [duree, setDuree] = useState("");
 
   useFocusEffect(
     useCallback(() => {
@@ -56,6 +60,14 @@ export default function WodDecodeScreen() {
 
   const confiancePct = Math.round(wod.confianceMoyenne * 100);
 
+  const appliquerFormat = (type: WodFormatType, duration?: number) => {
+    const maj: WodDecode = { ...wod, format: enrichirFormat({ type, duration }) };
+    setWod(maj);
+    setTypeChoisi(null);
+    setDuree("");
+    void mettreAJourWod(maj);
+  };
+
   return (
     <Screen>
       <Card style={{ gap: spacing.s }}>
@@ -73,6 +85,72 @@ export default function WodDecodeScreen() {
           {wod.format.description}
         </Text>
       </Card>
+
+      {wod.format.type === "AUTRE" ? (
+        <Card style={{ marginTop: spacing.l, gap: spacing.s }}>
+          <Text style={{ color: colors.warning, fontSize: fontSizes.s, fontWeight: "700" }}>
+            Format non détecté sur la photo
+          </Text>
+          <Text style={{ color: colors.textMuted, fontSize: fontSizes.xs, lineHeight: 18 }}>
+            Le tableau n’indiquait pas le format : choisis-le manuellement.
+          </Text>
+          <View style={{ flexDirection: "row", flexWrap: "wrap", gap: spacing.xs }}>
+            {FORMATS_MANUELS.map((t) => (
+              <Pressable key={t} onPress={() => setTypeChoisi(t)}>
+                <Chip
+                  label={formatBadgeLabel(t)}
+                  couleur={typeChoisi === t ? colors.accent : undefined}
+                />
+              </Pressable>
+            ))}
+          </View>
+          {typeChoisi !== null ? (
+            <View style={{ flexDirection: "row", alignItems: "center", gap: spacing.s }}>
+              {typeChoisi === "AMRAP" || typeChoisi === "EMOM" ? (
+                <>
+                  <Text style={{ color: colors.textMuted, fontSize: fontSizes.xs }}>
+                    Durée (min) :
+                  </Text>
+                  <TextInput
+                    value={duree}
+                    onChangeText={setDuree}
+                    keyboardType="number-pad"
+                    placeholder="40"
+                    placeholderTextColor={colors.textMuted}
+                    style={{
+                      backgroundColor: colors.bgElevated,
+                      borderColor: colors.cardBorder,
+                      borderWidth: 1,
+                      borderRadius: radius.s,
+                      color: colors.text,
+                      fontSize: fontSizes.s,
+                      paddingHorizontal: spacing.m,
+                      paddingVertical: spacing.xs,
+                      minWidth: 70,
+                    }}
+                  />
+                </>
+              ) : null}
+              <Pressable
+                onPress={() =>
+                  appliquerFormat(typeChoisi, duree ? Number(duree) : undefined)
+                }
+                style={{
+                  backgroundColor: colors.accent,
+                  borderRadius: radius.m,
+                  paddingHorizontal: spacing.m,
+                  paddingVertical: spacing.xs,
+                }}
+              >
+                <Text style={{ color: "#0B0D12", fontWeight: "700", fontSize: fontSizes.xs }}>
+                  Appliquer {formatBadgeLabel(typeChoisi)}
+                  {duree ? ` ${duree} min` : ""}
+                </Text>
+              </Pressable>
+            </View>
+          ) : null}
+        </Card>
+      ) : null}
 
       {wod.termes.length > 0 ? (
         <View

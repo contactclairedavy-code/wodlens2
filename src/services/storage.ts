@@ -28,6 +28,14 @@ export async function trouverWod(id: string): Promise<WodDecode | null> {
   return wods.find((w) => w.id === id) ?? null;
 }
 
+export async function mettreAJourWod(wod: WodDecode): Promise<void> {
+  const wods = await listerWods();
+  const i = wods.findIndex((w) => w.id === wod.id);
+  if (i >= 0) wods[i] = wod;
+  else wods.unshift(wod);
+  await AsyncStorage.setItem(K_WODS, JSON.stringify(wods.slice(0, 50)));
+}
+
 export async function marquerSeed(): Promise<void> {
   await AsyncStorage.setItem(K_SEED, "1");
 }
