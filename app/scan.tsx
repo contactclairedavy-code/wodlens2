@@ -92,8 +92,8 @@ export default function Scan() {
 
   return (
     <View style={{ flex: 1, backgroundColor: "#000" }}>
-      <CameraView ref={cameraRef} style={{ flex: 1 }} facing={facing}>
-        <View
+      <CameraView ref={cameraRef} style={{ flex: 1 }} facing={facing} />
+      <View
           style={{
             position: "absolute",
             top: insets.top + spacing.l,
@@ -167,8 +167,7 @@ export default function Scan() {
           >
             <Ionicons name="camera-reverse" size={24} color="#fff" />
           </Pressable>
-        </View>
-      </CameraView>
+      </View>
     </View>
   );
 }

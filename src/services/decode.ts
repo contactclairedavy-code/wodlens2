@@ -1,5 +1,5 @@
 import Constants from "expo-constants";
-import * as FileSystem from "expo-file-system/legacy";
+import { File } from "expo-file-system/next";
 import { Platform } from "react-native";
 import { MOCK_WOD_JSON, MOCK_WOD_JSON_2 } from "../data/mockWod";
 import { WodJsonBrutSchema } from "../schemas";
@@ -36,22 +36,33 @@ async function backendBaseUrl(): Promise<string> {
   return `http://${host}:3000`;
 }
 
+const B64_CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+
+function base64Encode(bytes: Uint8Array): string {
+  let out = "";
+  const len = bytes.length;
+  for (let i = 0; i < len; i += 3) {
+    const b0 = bytes[i];
+    const b1 = i + 1 < len ? bytes[i + 1] : 0;
+    const b2 = i + 2 < len ? bytes[i + 2] : 0;
+    out += B64_CHARS[b0 >> 2];
+    out += B64_CHARS[((b0 & 0x03) << 4) | (b1 >> 4)];
+    out += i + 1 < len ? B64_CHARS[((b1 & 0x0f) << 2) | (b2 >> 6)] : "=";
+    out += i + 2 < len ? B64_CHARS[b2 & 0x3f] : "=";
+  }
+  return out;
+}
+
 async function lireImageBase64(uri: string): Promise<{ base64: string; mimeType: string }> {
   if (Platform.OS === "web") {
     const resp = await fetch(uri);
     const blob = await resp.blob();
     const buf = new Uint8Array(await blob.arrayBuffer());
-    let bin = "";
-    const CHUNK = 0x8000;
-    for (let i = 0; i < buf.length; i += CHUNK) {
-      bin += String.fromCharCode(...buf.subarray(i, i + CHUNK));
-    }
-    return { base64: btoa(bin), mimeType: blob.type || "image/jpeg" };
+    return { base64: base64Encode(buf), mimeType: blob.type || "image/jpeg" };
   }
-  const base64 = await FileSystem.readAsStringAsync(uri, {
-    encoding: FileSystem.EncodingType.Base64,
-  });
-  return { base64, mimeType: "image/jpeg" };
+  const file = new File(uri);
+  const buf = new Uint8Array(await file.arrayBuffer());
+  return { base64: base64Encode(buf), mimeType: "image/jpeg" };
 }
 
 interface ReponseBackend {

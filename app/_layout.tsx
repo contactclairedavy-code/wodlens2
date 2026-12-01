@@ -22,9 +22,12 @@ export default function RootLayout() {
         />
         <Stack.Screen
           name="analyse/[id]"
-          options={{ title: "Analyse en cours", headerBackVisible: false }}
+          options={{ title: "Analyse en cours", headerBackVisible: false, presentation: "card" }}
         />
-        <Stack.Screen name="wod/[id]/index" options={{ title: "WOD décodé" }} />
+        <Stack.Screen
+          name="wod/[id]/index"
+          options={{ title: "WOD décodé", presentation: "card" }}
+        />
         <Stack.Screen name="wod/[id]/[slug]" options={{ title: "Exercice" }} />
       </Stack>
     </TextSizeProvider>
