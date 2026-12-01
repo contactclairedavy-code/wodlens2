@@ -66,7 +66,9 @@ src/
 ## Backend de décodage (vraie IA)
 
 Le décodage réel passe par un petit serveur local qui proxy la photo vers un modèle de
-vision Mistral (Pixtral) et renvoie un WOD en JSON strict (validé ensuite par Zod côté app) :
+vision Mistral (`mistral-small-latest` par défaut, repli auto sur `ministral-14b-latest` puis
+`mistral-large-latest` — Pixtral est retiré de l'API en 2026) et renvoie un WOD en JSON strict
+(validé ensuite par Zod côté app) :
 
 ```bash
 # 1. Clé API gratuite sur https://console.mistral.ai (La Plateforme → API Keys)
