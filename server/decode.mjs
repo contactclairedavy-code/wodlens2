@@ -1,5 +1,5 @@
 // WODLens — backend de décodage local (dev).
-// Reçoit une photo du tableau (base64), l'envoie à un modèle de vision Mistral (Pixtral),
+// Reçoit une photo du tableau (base64), l'envoie à un modèle de vision Mistral,
 // et renvoie un WOD structuré en JSON strict.
 //
 // Lancement :
@@ -29,7 +29,11 @@ if (existsSync(path.join(__dirname, "..", ".env"))) {
 const PORT = Number(process.env.PORT || 3000);
 const API_KEY = process.env.MISTRAL_API_KEY || "";
 const MOCK = process.env.DECODE_MOCK === "1" || !API_KEY;
-const MODEL = process.env.VISION_MODEL || "pixtral-large-latest";
+// Pixtral est retiré de l'API Mistral en 2026 : on essaie les modèles vision actuels,
+// du plus économique au plus puissant. Surcharge possible via VISION_MODEL=...
+const MODEL_CANDIDATES = process.env.VISION_MODEL
+  ? [process.env.VISION_MODEL]
+  : ["mistral-small-latest", "ministral-14b-latest", "mistral-large-latest"];
 const MISTRAL_URL = "https://api.mistral.ai/v1/chat/completions";
 
 const context = JSON.parse(readFileSync(path.join(__dirname, "wodlens-context.json"), "utf8"));
@@ -72,7 +76,7 @@ Règles de décodage :
 - reps : nombre simple ("12 T2B" -> 12), schéma ("21-15-9"), ou unité cardio ("400 m run" -> reps 400, charge "m" ; "15 cal row" -> reps 15, charge "cal").
 - charge : garde l'unité telle quelle ("24 kg", "40 lb", "9 kg", "60 cm box").
 - slug : choisis UNIQUEMENT dans la liste ci-dessous (kebab-case exact). Les alias sont acceptés.
-- Si aucun slug ne correspond : slug = kebab-case de ton meilleure hypothèse et confiance <= 0.6.
+- Si aucun slug ne correspond : slug = kebab-case de ta meilleure hypothèse et confiance <= 0.6.
 - termes_non_reconnus : toute abréviation lue qui n'est PAS dans la liste des abréviations connues.
 
 Slugs connus (exercice - slug - alias) :
@@ -99,41 +103,58 @@ function send(res, code, obj) {
   res.end(body);
 }
 
+async function callVisionOnce(model, imageBase64, mimeType, signal) {
+  const resp = await fetch(MISTRAL_URL, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${API_KEY}`,
+    },
+    body: JSON.stringify({
+      model,
+      messages: [
+        { role: "system", content: SYSTEM_PROMPT },
+        {
+          role: "user",
+          content: [
+            { type: "text", text: "Décode ce tableau de WOD. Réponds UNIQUEMENT en JSON strict selon le schéma demandé." },
+            { type: "image_url", image_url: { url: `data:${mimeType};base64,${imageBase64}` } },
+          ],
+        },
+      ],
+      response_format: { type: "json_object" },
+      temperature: 0,
+      max_tokens: 2000,
+    }),
+    signal,
+  });
+  if (!resp.ok) {
+    const txt = await resp.text();
+    const err = new Error(`Mistral ${resp.status} (${model}): ${txt.slice(0, 300)}`);
+    err.status = resp.status;
+    err.invalidModel = resp.status === 400 && txt.includes("Invalid model");
+    throw err;
+  }
+  const data = await resp.json();
+  const content = data.choices?.[0]?.message?.content ?? "";
+  return { wod: JSON.parse(content), model };
+}
+
 async function callVision(imageBase64, mimeType) {
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 60000);
+  const timer = setTimeout(() => controller.abort(), 90000);
   try {
-    const resp = await fetch(MISTRAL_URL, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${API_KEY}`,
-      },
-      body: JSON.stringify({
-        model: MODEL,
-        messages: [
-          { role: "system", content: SYSTEM_PROMPT },
-          {
-            role: "user",
-            content: [
-              { type: "text", text: "Décode ce tableau de WOD. Réponds UNIQUEMENT en JSON strict selon le schéma demandé." },
-              { type: "image_url", image_url: { url: `data:${mimeType};base64,${imageBase64}` } },
-            ],
-          },
-        ],
-        response_format: { type: "json_object" },
-        temperature: 0,
-        max_tokens: 2000,
-      }),
-      signal: controller.signal,
-    });
-    if (!resp.ok) {
-      const txt = await resp.text();
-      throw new Error(`Mistral ${resp.status}: ${txt.slice(0, 300)}`);
+    let lastErr;
+    for (const model of MODEL_CANDIDATES) {
+      try {
+        return await callVisionOnce(model, imageBase64, mimeType, controller.signal);
+      } catch (e) {
+        lastErr = e;
+        if (!e.invalidModel) throw e; // vraie erreur (clé, quota, image) : on ne réessaie pas
+        console.log(`[decode] modèle ${model} invalide, essai du suivant...`);
+      }
     }
-    const data = await resp.json();
-    const content = data.choices?.[0]?.message?.content ?? "";
-    return JSON.parse(content);
+    throw lastErr;
   } finally {
     clearTimeout(timer);
   }
@@ -151,7 +172,7 @@ const server = createServer(async (req, res) => {
   }
 
   if (req.method === "GET" && req.url === "/health") {
-    send(res, 200, { ok: true, model: MODEL, mock: MOCK, keyConfigured: Boolean(API_KEY), cacheSize: cache.size });
+    send(res, 200, { ok: true, models: MODEL_CANDIDATES, mock: MOCK, keyConfigured: Boolean(API_KEY), cacheSize: cache.size });
     return;
   }
 
@@ -175,11 +196,11 @@ const server = createServer(async (req, res) => {
       return send(res, 200, { wod: cache.get(hash), cached: true, mock: MOCK });
     }
     try {
-      const wod = MOCK ? structuredClone(DEMO_WOD) : await callVision(imageBase64, mimeType);
-      cache.set(hash, wod);
+      const result = MOCK ? { wod: structuredClone(DEMO_WOD), model: "mock" } : await callVision(imageBase64, mimeType);
+      cache.set(hash, result.wod);
       if (cache.size > 200) cache.delete(cache.keys().next().value);
-      console.log(`[decode] ok (${MOCK ? "mock" : MODEL}) ${hash.slice(0, 12)} — ${wod.exercices?.length ?? 0} exercices`);
-      send(res, 200, { wod, cached: false, mock: MOCK });
+      console.log(`[decode] ok (${result.model}) ${hash.slice(0, 12)} — ${result.wod.exercices?.length ?? 0} exercices`);
+      send(res, 200, { wod: result.wod, cached: false, mock: MOCK, model: result.model });
     } catch (e) {
       console.error("[decode] erreur:", e.message);
       send(res, 502, { error: `Échec du décodage IA: ${e.message}` });
@@ -192,6 +213,6 @@ const server = createServer(async (req, res) => {
 
 server.listen(PORT, "0.0.0.0", () => {
   console.log(`WODLens decode server sur http://0.0.0.0:${PORT}`);
-  console.log(`  modèle: ${MODEL} | mock: ${MOCK ? "OUI (DECODE_MOCK ou pas de clé)" : "non"} | clé: ${API_KEY ? "configurée" : "ABSENTE"}`);
+  console.log(`  modèles (essayés dans l'ordre): ${MODEL_CANDIDATES.join(", ")} | mock: ${MOCK ? "OUI (DECODE_MOCK ou pas de clé)" : "non"} | clé: ${API_KEY ? "configurée" : "ABSENTE"}`);
   if (MOCK) console.log("  → crée un .env avec MISTRAL_API_KEY=... (console.mistral.ai) pour le vrai décodage");
 });
