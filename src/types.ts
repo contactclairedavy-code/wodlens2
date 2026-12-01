@@ -100,6 +100,7 @@ export type TailleTexte = "petit" | "normal" | "grand";
 export interface Profil {
   niveau: Niveau;
   tailleTexte: TailleTexte;
+  backendUrl?: string;
 }
 
 export interface FeedbackCorrection {

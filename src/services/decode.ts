@@ -5,7 +5,7 @@ import { MOCK_WOD_JSON, MOCK_WOD_JSON_2 } from "../data/mockWod";
 import { WodJsonBrutSchema } from "../schemas";
 import { ficheOuAlias, trouverTerme } from "./dictionary";
 import { enrichirFormat } from "./format";
-import { marquerSeed, sauvegarderWod, estSeed } from "./storage";
+import { getProfil, marquerSeed, sauvegarderWod, estSeed } from "./storage";
 import type { WodDecode, WodJsonBrut } from "../types";
 
 export const ETAPES_ANALYSE = [
@@ -25,7 +25,10 @@ function nouvelId(): string {
   return `wod_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
 }
 
-function backendBaseUrl(): string {
+async function backendBaseUrl(): Promise<string> {
+  const p = await getProfil();
+  const manuel = p.backendUrl?.trim();
+  if (manuel) return manuel.replace(/\/$/, "");
   const override = process.env.EXPO_PUBLIC_DECODE_API_URL;
   if (override) return override.replace(/\/$/, "");
   const hostUri = Constants.expoConfig?.hostUri ?? "";
@@ -62,13 +65,14 @@ interface ReponseBackend {
  * erreur, retombe sur le WOD mock et marque source = "mock".
  */
 async function appelBackend(photoUri: string): Promise<ReponseBackend> {
+  const base = await backendBaseUrl();
   try {
     const { base64, mimeType } = await lireImageBase64(photoUri);
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 45000);
     let resp: Response;
     try {
-      resp = await fetch(`${backendBaseUrl()}/decode`, {
+      resp = await fetch(`${base}/decode`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ imageBase64: base64, mimeType }),
@@ -82,7 +86,7 @@ async function appelBackend(photoUri: string): Promise<ReponseBackend> {
     if (!data.wod || typeof data.wod !== "object") throw new Error("Réponse invalide");
     return { wod: data.wod, source: data.mock ? "mock" : "api" };
   } catch (e) {
-    console.warn("Backend IA indisponible, fallback mock:", e);
+    console.warn(`Backend IA indisponible (${base}), fallback mock:`, e);
     await delai(400);
     const seeded = await estSeed();
     return { wod: seeded ? MOCK_WOD_JSON_2 : MOCK_WOD_JSON, source: "mock" };

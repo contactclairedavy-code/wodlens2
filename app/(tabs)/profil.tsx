@@ -1,6 +1,7 @@
 import { useCallback, useState } from "react";
-import { Pressable, Text, View } from "react-native";
+import { Pressable, Text, TextInput, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
+import Constants from "expo-constants";
 import { useFocusEffect } from "expo-router";
 import { Card } from "../../components/Card";
 import { Disclaimer } from "../../components/Disclaimer";
@@ -25,16 +26,45 @@ const TAILLES: { valeur: TailleTexte; label: string; desc: string }[] = [
 export default function Profil() {
   const [niveau, setNiveau] = useState<Niveau>("débutant");
   const { taille, setTaille } = useTextSize();
+  const [backendUrl, setBackendUrl] = useState("");
+  const [testResult, setTestResult] = useState<string | null>(null);
+
+  const backendAuto = `http://${(Constants.expoConfig?.hostUri ?? "").split(":")[0] || "localhost"}:3000`;
 
   useFocusEffect(
     useCallback(() => {
-      getProfil().then((p) => setNiveau(p.niveau));
+      getProfil().then((p) => {
+        setNiveau(p.niveau);
+        setBackendUrl(p.backendUrl ?? "");
+      });
     }, []),
   );
 
   const choisir = (n: Niveau) => {
     setNiveau(n);
     void setProfil({ niveau: n, tailleTexte: taille });
+  };
+
+  const enregistrerBackend = () => {
+    void getProfil().then((p) => setProfil({ ...p, backendUrl: backendUrl.trim() }));
+    setTestResult(null);
+  };
+
+  const testerBackend = async () => {
+    const base = (backendUrl.trim() || backendAuto).replace(/\/$/, "");
+    setTestResult(`Test de ${base}/health…`);
+    try {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 6000);
+      const resp = await fetch(`${base}/health`, { signal: controller.signal });
+      clearTimeout(timer);
+      const j = (await resp.json()) as { ok: boolean; mock: boolean; keyConfigured: boolean };
+      setTestResult(
+        `OK ${base} → ok=${j.ok}, mock=${j.mock ? "OUI (pas de clé ?)" : "non"}, clé=${j.keyConfigured ? "configurée" : "ABSENTE"}`,
+      );
+    } catch (e) {
+      setTestResult(`ÉCHEC ${base} — injoignable (${String(e)})`);
+    }
   };
 
   return (
@@ -131,6 +161,78 @@ export default function Profil() {
           </Pressable>
         ))}
       </View>
+
+      <Text
+        style={{
+          color: colors.textMuted,
+          fontSize: fontSizes.xs,
+          fontWeight: "700",
+          textTransform: "uppercase",
+          letterSpacing: 0.5,
+          marginBottom: spacing.s,
+        }}
+      >
+        Backend IA (décodage réel)
+      </Text>
+      <Card style={{ padding: spacing.m, gap: spacing.s, marginBottom: spacing.xl }}>
+        <Text style={{ color: colors.textMuted, fontSize: fontSizes.xs, lineHeight: 18 }}>
+          Adresse du PC qui fait tourner « node server/decode.mjs », sur le même Wi-Fi.
+          Laisse vide pour la détection auto ({backendAuto}).
+        </Text>
+        <TextInput
+          value={backendUrl}
+          onChangeText={setBackendUrl}
+          placeholder={backendAuto}
+          placeholderTextColor={colors.textMuted}
+          autoCapitalize="none"
+          autoCorrect={false}
+          keyboardType="url"
+          style={{
+            backgroundColor: colors.bgElevated,
+            borderColor: colors.cardBorder,
+            borderWidth: 1,
+            borderRadius: radius.m,
+            color: colors.text,
+            fontSize: fontSizes.s,
+            paddingHorizontal: spacing.m,
+            paddingVertical: spacing.s,
+          }}
+        />
+        <View style={{ flexDirection: "row", gap: spacing.s }}>
+          <Pressable
+            onPress={enregistrerBackend}
+            style={{
+              backgroundColor: colors.accent,
+              borderRadius: radius.m,
+              paddingHorizontal: spacing.l,
+              paddingVertical: spacing.s,
+            }}
+          >
+            <Text style={{ color: "#0B0D12", fontWeight: "700", fontSize: fontSizes.xs }}>
+              Enregistrer
+            </Text>
+          </Pressable>
+          <Pressable
+            onPress={() => void testerBackend()}
+            style={{
+              borderColor: colors.cardBorder,
+              borderWidth: 1,
+              borderRadius: radius.m,
+              paddingHorizontal: spacing.l,
+              paddingVertical: spacing.s,
+            }}
+          >
+            <Text style={{ color: colors.text, fontWeight: "700", fontSize: fontSizes.xs }}>
+              Tester la connexion
+            </Text>
+          </Pressable>
+        </View>
+        {testResult ? (
+          <Text style={{ color: colors.textMuted, fontSize: fontSizes.xs, lineHeight: 18 }}>
+            {testResult}
+          </Text>
+        ) : null}
+      </Card>
 
       <Text
         style={{
