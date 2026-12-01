@@ -37,15 +37,16 @@ export async function estSeed(): Promise<boolean> {
 }
 
 export async function getProfil(): Promise<Profil> {
+  const defaut: Profil = { niveau: "débutant", tailleTexte: "normal" };
   const raw = await AsyncStorage.getItem(K_PROFIL);
   if (raw) {
     try {
-      return JSON.parse(raw) as Profil;
+      return { ...defaut, ...(JSON.parse(raw) as Partial<Profil>) };
     } catch {
       // ignore
     }
   }
-  return { niveau: "débutant" };
+  return defaut;
 }
 
 export async function setProfil(profil: Profil): Promise<void> {

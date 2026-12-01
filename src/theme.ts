@@ -1,3 +1,5 @@
+import type { TailleTexte } from "./types";
+
 export const colors = {
   bg: "#0B0D12",
   bgElevated: "#10131A",
@@ -30,7 +32,7 @@ export const radius = {
   pill: 999,
 } as const;
 
-export const fontSizes = {
+const FONT_SIZES_BASE = {
   xs: 14,
   s: 16,
   m: 18,
@@ -38,3 +40,20 @@ export const fontSizes = {
   xl: 30,
   xxl: 36,
 } as const;
+
+export type FontSizeKey = keyof typeof FONT_SIZES_BASE;
+
+export const fontSizes: Record<FontSizeKey, number> = { ...FONT_SIZES_BASE };
+
+export const TAILLE_SCALES: Record<TailleTexte, number> = {
+  petit: 0.88,
+  normal: 1,
+  grand: 1.18,
+};
+
+export function applyTailleTexte(taille: TailleTexte): void {
+  const scale = TAILLE_SCALES[taille];
+  (Object.keys(FONT_SIZES_BASE) as FontSizeKey[]).forEach((k) => {
+    fontSizes[k] = Math.round(FONT_SIZES_BASE[k] * scale);
+  });
+}

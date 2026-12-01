@@ -1,10 +1,11 @@
 import { Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
+import { TextSizeProvider } from "../src/textSize";
 import { colors } from "../src/theme";
 
 export default function RootLayout() {
   return (
-    <>
+    <TextSizeProvider>
       <StatusBar style="light" />
       <Stack
         screenOptions={{
@@ -26,6 +27,6 @@ export default function RootLayout() {
         <Stack.Screen name="wod/[id]/index" options={{ title: "WOD décodé" }} />
         <Stack.Screen name="wod/[id]/[slug]" options={{ title: "Exercice" }} />
       </Stack>
-    </>
+    </TextSizeProvider>
   );
 }

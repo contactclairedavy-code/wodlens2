@@ -6,8 +6,9 @@ import { Card } from "../../components/Card";
 import { Disclaimer } from "../../components/Disclaimer";
 import { Screen } from "../../components/Screen";
 import { getProfil, setProfil } from "../../src/services/storage";
+import { useTextSize } from "../../src/textSize";
 import { colors, fontSizes, radius, spacing } from "../../src/theme";
-import type { Niveau } from "../../src/types";
+import type { Niveau, TailleTexte } from "../../src/types";
 
 const NIVEAUX: { valeur: Niveau; desc: string }[] = [
   { valeur: "débutant", desc: "0-6 mois de pratique. Adaptations les plus accessibles affichées en premier." },
@@ -15,8 +16,15 @@ const NIVEAUX: { valeur: Niveau; desc: string }[] = [
   { valeur: "confirmé", desc: "24 mois et +. Toutes les adaptations, versions avancées en premier." },
 ];
 
+const TAILLES: { valeur: TailleTexte; label: string; desc: string }[] = [
+  { valeur: "petit", label: "Petit", desc: "Texte compact (-12%)." },
+  { valeur: "normal", label: "Normal", desc: "Taille standard de l'app." },
+  { valeur: "grand", label: "Grand", desc: "Texte agrandi (+18%) pour plus de confort de lecture." },
+];
+
 export default function Profil() {
   const [niveau, setNiveau] = useState<Niveau>("débutant");
+  const { taille, setTaille } = useTextSize();
 
   useFocusEffect(
     useCallback(() => {
@@ -26,7 +34,7 @@ export default function Profil() {
 
   const choisir = (n: Niveau) => {
     setNiveau(n);
-    void setProfil({ niveau: n });
+    void setProfil({ niveau: n, tailleTexte: taille });
   };
 
   return (
@@ -73,6 +81,52 @@ export default function Profil() {
                   {n.desc}
                 </Text>
               </View>
+            </Card>
+          </Pressable>
+        ))}
+      </View>
+
+      <Text
+        style={{
+          color: colors.textMuted,
+          fontSize: fontSizes.xs,
+          fontWeight: "700",
+          textTransform: "uppercase",
+          letterSpacing: 0.5,
+          marginBottom: spacing.s,
+        }}
+      >
+        Taille du texte
+      </Text>
+      <View style={{ gap: spacing.s, marginBottom: spacing.xl }}>
+        {TAILLES.map((t) => (
+          <Pressable key={t.valeur} onPress={() => setTaille(t.valeur)}>
+            <Card
+              style={{
+                padding: spacing.m,
+                borderColor: taille === t.valeur ? colors.accent : colors.cardBorder,
+                borderWidth: taille === t.valeur ? 2 : 1,
+                flexDirection: "row",
+                alignItems: "center",
+                gap: spacing.m,
+              }}
+            >
+              <Ionicons
+                name={taille === t.valeur ? "radio-button-on" : "radio-button-off"}
+                size={22}
+                color={taille === t.valeur ? colors.accent : colors.textMuted}
+              />
+              <View style={{ flex: 1, gap: 2 }}>
+                <Text style={{ color: colors.text, fontSize: fontSizes.m, fontWeight: "700" }}>
+                  {t.label}
+                </Text>
+                <Text style={{ color: colors.textMuted, fontSize: fontSizes.xs, lineHeight: 18 }}>
+                  {t.desc}
+                </Text>
+              </View>
+              <Text style={{ color: colors.textMuted, fontSize: fontSizes.l, fontWeight: "800" }}>
+                Aa
+              </Text>
             </Card>
           </Pressable>
         ))}
