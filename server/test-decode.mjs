@@ -1,7 +1,7 @@
 // Test direct du backend de décodage depuis le PC (sans téléphone).
 // Usage : node server/test-decode.mjs <chemin-de-la-photo> [port]
 // Exemple : node server/test-decode.mjs "C:\Users\claire\Bureau\tableau.jpg"
-import { readFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 
 const [img, port = "3000"] = process.argv.slice(2);
 if (!img) {
@@ -25,3 +25,5 @@ if (data.error) {
   process.exit(1);
 }
 console.log(JSON.stringify(data.wod, null, 2).slice(0, 4000));
+writeFileSync("decode-result.json", JSON.stringify(data, null, 2));
+console.log("\nRésultat complet écrit dans decode-result.json (ouvre-le avec le Bloc-notes)");

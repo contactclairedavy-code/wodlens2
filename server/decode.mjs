@@ -66,7 +66,8 @@ Lis l'image et renvoie UNIQUEMENT un objet JSON strict (aucun texte avant/après
 }
 
 Règles de décodage :
-- "AMRAP 40'" ou "max tours en 40 min" -> type AMRAP, duration 40. Ne confonds JAMAIS avec un for time.
+- LIRE D'ABORD L'EN-TÊTE DU TABLEAU (titre en haut, souvent « WOD », « AMRAP 40' », « FOR TIME », « EMOM 20 »...). Le format et sa durée viennent de là, PAS des lignes d'exercices. Ne jamais déduire le format d'un nombre de reps.
+- "AMRAP 40'" ou "max tours en 40 min" -> type AMRAP, duration 40. Ne confonds JAMAIS avec un for time. "40" se lit quarante, pas 6.
 - "For time", "chronométré", "le plus vite possible" -> FOR_TIME. "cap 15'" / "time cap 15 min" -> timeCap 15.
 - "EMOM 12", "OTM 12", "every 12 min" -> EMOM, duration 12. "E2MOM" -> EMOM avec duration = nombre de minutes totales si lisible.
 - "5 RFT", "3 rounds for time" -> RFT, rounds 5 (ou 3).
@@ -76,7 +77,7 @@ Règles de décodage :
 - reps : nombre simple ("12 T2B" -> 12), schéma ("21-15-9"), ou unité cardio ("400 m run" -> reps 400, charge "m" ; "15 cal row" -> reps 15, charge "cal").
 - charge : garde l'unité telle quelle ("24 kg", "40 lb", "9 kg", "60 cm box").
 - slug : choisis UNIQUEMENT dans la liste ci-dessous (kebab-case exact). Les alias sont acceptés.
-- Si aucun slug ne correspond : slug = kebab-case de ta meilleure hypothèse et confiance <= 0.6.
+- Si AUCUN slug ne correspond vraiment (exercice absent de la liste, ex. Russian Twist) : mets "slug": "" (chaîne VIDE) et confiance <= 0.5. NE FORCE JAMAIS un slug approchant (ne mappe pas Russian Twist sur ghd-sit-up). Le client gérera les exercices inconnus autrement.
 - termes_non_reconnus : toute abréviation lue qui n'est PAS dans la liste des abréviations connues.
 
 Slugs connus (exercice - slug - alias) :

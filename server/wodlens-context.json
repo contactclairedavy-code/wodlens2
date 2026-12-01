@@ -337,6 +337,32 @@
         "fente",
         "lunge"
       ]
+    },
+    {
+      "slug": "russian-twist",
+      "nomEn": "Russian Twist",
+      "nomFr": "Torsion russe",
+      "alias": [
+        "RT"
+      ]
+    },
+    {
+      "slug": "sit-up",
+      "nomEn": "Sit-Up",
+      "nomFr": "Abdominal classique",
+      "alias": [
+        "SU",
+        "abdo",
+        "situp"
+      ]
+    },
+    {
+      "slug": "v-up",
+      "nomEn": "V-Up",
+      "nomFr": "Abdominal en V",
+      "alias": [
+        "V up"
+      ]
     }
   ],
   "termes": [

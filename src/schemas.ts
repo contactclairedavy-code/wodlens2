@@ -19,7 +19,7 @@ export const WodFormatBrutSchema = z.object({
 
 export const ExerciceBrutSchema = z.object({
   raw: z.string().min(1),
-  slug: z.string().min(1),
+  slug: z.string().optional().default(""),
   reps: z.union([z.number(), z.string()]).optional(),
   charge: z.string().nullable().optional(),
   confiance: z.number().min(0).max(1),

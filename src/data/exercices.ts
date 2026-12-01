@@ -883,6 +883,72 @@ export const EXERCICES: ExerciceFiche[] = [
     ],
     videos: [v("dQw4w9WgXcQ", "Fentes marchées — technique", "WODLens", 42)],
   }),
+  ex({
+    slug: "russian-twist",
+    nomEn: "Russian Twist",
+    nomFr: "Torsion russe",
+    description:
+      "Assis, jambes fléchies ou tendues, tu fais tourner le buste d'un côté à l'autre, idéalement avec un med ball ou un disque tenu dans les mains (optionnel). Chaque toucher de main d'un côté = 1 rep.",
+    difficulte: 1,
+    muscles: ["obliques", "gainage"],
+    equipement: ["med ball (optionnel)"],
+    alias: ["RT"],
+    adaptations: [
+      { nom: "Russian twist sans poids", description: "Mains jointes devant la poitrine, même rotation.", niveau: "débutant", ordre: 1 },
+      { nom: "Russian twist pieds au sol", description: "Pieds posés au sol pour plus de stabilité.", niveau: "débutant", ordre: 2 },
+      { nom: "Russian twist jambes tendues (V-sit)", description: "Jambes levées : plus difficile pour le gainage.", niveau: "confirmé", ordre: 3 },
+    ],
+    erreurs: [
+      "Tourner avec les bras seuls, sans engager les abdominaux.",
+      "Dos arrondi pendant la rotation.",
+      "Compter un rep par côté au lieu d'un rep par toucher complet.",
+    ],
+    videos: [v("dQw4w9WgXcQ", "Russian twist — exécution", "WODLens", 40)],
+  }),
+  ex({
+    slug: "sit-up",
+    nomEn: "Sit-Up",
+    nomFr: "Abdominal classique",
+    description:
+      "Allongé sur le dos, pieds au sol : tu remontes le buste jusqu'à assis (mains derrière la tête ou sur la poitrine), puis tu redescends. Version au sol, sans machine.",
+    difficulte: 1,
+    muscles: ["abdominaux", "fléchisseurs de hanche"],
+    equipement: [],
+    alias: ["SU", "abdo", "situp"],
+    adaptations: [
+      { nom: "Sit-up avec mains sur les cuisses", description: "Tu fais glisser les mains vers les genoux pour t'aider à monter.", niveau: "débutant", ordre: 1 },
+      { nom: "Sit-up amplitude réduite", description: "Remonte seulement jusqu'à mi-hauteur.", niveau: "débutant", ordre: 2 },
+      { nom: "GHD sit-up", description: "Sur machine GHD, amplitude complète : la version « normale » du WOD.", niveau: "intermédiaire", ordre: 3 },
+    ],
+    erreurs: [
+      "Se tirer avec les mains derrière la nuque (tension cervicale).",
+      "Pieds non ancrés qui glissent.",
+      "Redescendre en se laissant tomber.",
+    ],
+    videos: [v("dQw4w9WgXcQ", "Sit-up — bases", "WODLens", 38)],
+  }),
+  ex({
+    slug: "v-up",
+    nomEn: "V-Up",
+    nomFr: "Abdominal en V",
+    description:
+      "Allongé, bras tendus au-dessus de la tête : tu remontes simultanément le buste et les jambes tendues jusqu'à former un V avec le corps, puis tu redescends.",
+    difficulte: 2,
+    muscles: ["abdominaux", "fléchisseurs de hanche"],
+    equipement: [],
+    alias: ["V up"],
+    adaptations: [
+      { nom: "Sit-up classique", description: "Monte le buste seul, jambes au sol.", niveau: "débutant", ordre: 1 },
+      { nom: "V-up avec jambes fléchies", description: "Genoux pliés, tu rejoins les mains aux genoux.", niveau: "débutant", ordre: 2 },
+      { nom: "Tuck-up (genoux pliés, hanches levées)", description: "Seules les hanches montent, buste presque fixe.", niveau: "intermédiaire", ordre: 3 },
+    ],
+    erreurs: [
+      "Jambes qui se plient trop tôt (perte du V).",
+      "Bras qui restent le long du corps au lieu de monter avec le buste.",
+      "Retour au sol non contrôlé.",
+    ],
+    videos: [v("dQw4w9WgXcQ", "V-up — exécution", "WODLens", 36)],
+  }),
 ];
 
 for (const e of EXERCICES) {
