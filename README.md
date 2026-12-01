@@ -65,5 +65,7 @@ src/
 
 ## Données mock
 
-Les IDs YouTube dans `src/data/exercices.ts` sont des placeholders : la V1.1 branche une
-base curée de vraies vidéos (< 90 s, FR) avec fallback recherche YouTube.
+- Les WOD renvoyés par le stub (`src/data/mockWod.ts`) sont réalistes (10-12 exercices).
+- 8 mouvements ont une **vidéo curée** (vraie vidéo YouTube FR, badge « VIDÉO CURÉE") ;
+  les autres ouvrent une **recherche YouTube** ciblée (« X crossfit tutoriel », badge
+  « RECHERCHE YOUTUBE »). La base curée complète (< 90 s, FR) arrive en phase 2.

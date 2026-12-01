@@ -4,8 +4,8 @@ function ex(f: ExerciceFiche): ExerciceFiche {
   return f;
 }
 
-function v(youtubeId: string, titre: string, chaine: string, dureeS: number, langue: "FR" | "EN" = "FR", curated = true) {
-  return { youtubeId, titre, chaine, dureeS, langue, curated };
+function v(youtubeId: string, titre: string, chaine: string, dureeS: number, langue: "FR" | "EN" = "FR", curated = false) {
+  return { youtubeId, titre, chaine: curated ? chaine : "Recherche YouTube", dureeS, langue, curated };
 }
 
 export const EXERCICES: ExerciceFiche[] = [
@@ -161,7 +161,7 @@ export const EXERCICES: ExerciceFiche[] = [
       "Ne pas tourner les coudes assez vite sous la barre (la barre tombe devant).",
       "Réception jambes trop tendues : manque de « plongeon » sous la barre.",
     ],
-    videos: [v("dQw4w9WgXcQ", "Power clean — technique", "WODLens", 85)],
+    videos: [v("Io4QsuRnhZg", "Power clean — le tutoriel complet (WODMOOV, FR)", "WODMOOV", 85, "FR", true)],
   }),
   ex({
     slug: "hang-clean",
@@ -316,7 +316,7 @@ export const EXERCICES: ExerciceFiche[] = [
       "Press fait avant d'avoir fini la remontée du squat.",
       "Dos qui s'arrondit en bas du squat.",
     ],
-    videos: [v("dQw4w9WgXcQ", "Thruster — le mouvement CrossFit", "WODLens", 68)],
+    videos: [v("RfPBzUcMluE", "Tutoriel thruster — travail technique (FR)", "YouTube", 68, "FR", true)],
   }),
   ex({
     slug: "wall-ball",
@@ -338,7 +338,7 @@ export const EXERCICES: ExerciceFiche[] = [
       "Ballon relâché avant la fin de la remontée du squat.",
       "Lancer depuis la poitrine au lieu de depuis la position basse du squat.",
     ],
-    videos: [v("dQw4w9WgXcQ", "Wall ball — exécution", "WODLens", 58)],
+    videos: [v("6BDpPsE5Uxo", "Comment faire des WALLBALL SHOTS — tutoriel CrossFit (FR)", "YouTube", 58, "FR", true)],
   }),
   ex({
     slug: "kettlebell-swing",
@@ -360,7 +360,7 @@ export const EXERCICES: ExerciceFiche[] = [
       "Bras qui tirent la kettlebell au lieu des hanches qui la propulsent.",
       "Dos arrondi pendant le mouvement.",
     ],
-    videos: [v("dQw4w9WgXcQ", "Kettlebell swing — hanches d'abord", "WODLens", 62)],
+    videos: [v("RkcZ1BzYl_M", "Les 2 techniques du Kettlebell Swing en WOD — tuto CrossFit (FR)", "YouTube", 62, "FR", true)],
   }),
   ex({
     slug: "dumbbell-snatch",
@@ -405,7 +405,7 @@ export const EXERCICES: ExerciceFiche[] = [
       "Menton qui ne passe pas la barre.",
       "Épaules qui montent vers les oreilles au lieu de rester basses.",
     ],
-    videos: [v("dQw4w9WgXcQ", "Traction strict puis kipping", "WODLens", 75)],
+    videos: [v("ump8cp3Mhbc", "Technique CrossFit — le kipping pull up (FR)", "YouTube", 75, "FR", true)],
   }),
   ex({
     slug: "chest-to-bar",
@@ -450,7 +450,7 @@ export const EXERCICES: ExerciceFiche[] = [
       "Balancé incontrôlé qui sollicite les épaules plus que les abdos.",
       "Lâcher la barre entre les reps.",
     ],
-    videos: [v("dQw4w9WgXcQ", "Toes to bar — strict et kipping", "WODLens", 82)],
+    videos: [v("g8dUsASDcqQ", "Tutoriel TOES-TO-BAR : exercices et conseils (FR)", "WODMOOV", 82, "FR", true)],
   }),
   ex({
     slug: "knees-to-elbows",
@@ -583,7 +583,7 @@ export const EXERCICES: ExerciceFiche[] = [
       "Pompe sautée ou poitrine qui ne touche pas le sol.",
       "Pieds qui atterrissent trop loin des mains.",
     ],
-    videos: [v("dQw4w9WgXcQ", "Burpee — standards", "WODLens", 48)],
+    videos: [v("mZBpQ6WUyQM", "CROSSFIT BURPEES — améliorez votre technique en WOD (FR)", "YouTube", 48, "FR", true)],
   }),
   ex({
     slug: "box-jump",
@@ -647,7 +647,7 @@ export const EXERCICES: ExerciceFiche[] = [
       "Tourner avec les bras entiers au lieu des poignets.",
       "Pieds qui se croisent à la réception.",
     ],
-    videos: [v("dQw4w9WgXcQ", "Double-under — apprendre", "WODLens", 70)],
+    videos: [v("Cfak134I5Gg", "Tutoriel Double Under en CrossFit (FR)", "YouTube", 70, "FR", true)],
   }),
   ex({
     slug: "run",
@@ -884,6 +884,14 @@ export const EXERCICES: ExerciceFiche[] = [
     videos: [v("dQw4w9WgXcQ", "Fentes marchées — technique", "WODLens", 42)],
   }),
 ];
+
+for (const e of EXERCICES) {
+  for (const vid of e.videos) {
+    if (!vid.curated) {
+      vid.recherche = `${e.nomEn} crossfit tutoriel`;
+    }
+  }
+}
 
 export function ficheParSlug(slug: string): ExerciceFiche | undefined {
   const s = slug.toLowerCase().trim();

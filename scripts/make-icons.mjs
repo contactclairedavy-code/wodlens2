@@ -1,6 +1,7 @@
 // Génère les icônes PNG de l'app (aucun dépendance, Node standard uniquement).
 // Usage : node scripts/make-icons.mjs
 import zlib from "node:zlib";
+import { Buffer } from "node:buffer";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";

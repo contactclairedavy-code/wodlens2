@@ -40,6 +40,7 @@ export interface Video {
   dureeS: number;
   langue: "FR" | "EN";
   curated: boolean;
+  recherche?: string;
 }
 
 export interface Adaptation {
