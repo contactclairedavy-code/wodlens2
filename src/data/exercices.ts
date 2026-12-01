@@ -949,6 +949,160 @@ export const EXERCICES: ExerciceFiche[] = [
     ],
     videos: [v("dQw4w9WgXcQ", "V-up — exécution", "WODLens", 36)],
   }),
+  ex({
+    slug: "ab-wheel-rollout",
+    nomEn: "Ab Wheel Rollout",
+    nomFr: "Rollout à la roue abdominale",
+    description:
+      "À genoux, roue (ab wheel) devant toi : tu fais rouler la roue vers l'avant en gardant le dos neutre et les abdominaux contractés, jusqu'aux bras presque tendus, puis tu reviens.",
+    difficulte: 3,
+    muscles: ["abdominaux", "dorsaux", "épaules"],
+    equipement: ["ab wheel"],
+    alias: ["ab wheel", "abwheel", "rollout"],
+    adaptations: [
+      { nom: "Rollout debout contre un mur", description: "Tu t'appuies sur le mur pour limiter l'amplitude.", niveau: "débutant", ordre: 1 },
+      { nom: "Rollout à genoux, amplitude réduite", description: "Roule moins loin, garde le contrôle.", niveau: "débutant", ordre: 2 },
+      { nom: "Plank (gainage)", description: "Position de planche 30-45 s, même travail du core.", niveau: "débutant", ordre: 3 },
+    ],
+    erreurs: [
+      "Dos creusé pendant le rollout (risque lombaire).",
+      "Aller trop loin et perdre le contrôle en bout de course.",
+      "Fesses qui s'abaissent.",
+    ],
+    videos: [v("dQw4w9WgXcQ", "Ab wheel rollout — technique", "WODLens", 50)],
+  }),
+  ex({
+    slug: "deadbug",
+    nomEn: "Deadbug",
+    nomFr: "Deadbug",
+    description:
+      "Allongé sur le dos, bras tendus vers le plafond, jambes en table (90°) : tu descends lentement le bras droit et la jambe gauche en gardant le bas du dos plaqué au sol, puis tu reviens et tu alternes.",
+    difficulte: 1,
+    muscles: ["abdominaux", "gainage"],
+    equipement: ["haltères (optionnel)"],
+    alias: ["dead bug"],
+    adaptations: [
+      { nom: "Deadbug sans bras", description: "Bras le long du corps, seules les jambes bougent.", niveau: "débutant", ordre: 1 },
+      { nom: "Deadbug une jambe seule", description: "Bras fixes au plafond, une jambe descend à la fois.", niveau: "débutant", ordre: 2 },
+      { nom: "Deadbug avec haltères", description: "Charge dans les mains, même mouvement (version WOD).", niveau: "intermédiaire", ordre: 3 },
+    ],
+    erreurs: [
+      "Bas du dos qui se décolle du sol.",
+      "Mouvement trop rapide, sans contrôle.",
+      "Épaules qui montent vers les oreilles.",
+    ],
+    videos: [v("dQw4w9WgXcQ", "Deadbug — exécution lente", "WODLens", 45)],
+  }),
+  ex({
+    slug: "floor-press",
+    nomEn: "Dumbbell Floor Press",
+    nomFr: "Développé couché au sol",
+    description:
+      "Allongé au sol, haltères en main au niveau de la poitrine, coudes à 45° : tu pousses les haltères vers le haut jusqu'aux bras tendus, puis tu redescends jusqu'à toucher le sol.",
+    difficulte: 2,
+    muscles: ["pectoraux", "triceps", "épaules"],
+    equipement: ["2 haltères"],
+    alias: ["floor press", "DB floor press", "dumbbell floor press"],
+    adaptations: [
+      { nom: "Floor press avec un seul haltère", description: "Un haltère à la fois, bras alternés.", niveau: "débutant", ordre: 1 },
+      { nom: "Pompe au sol", description: "Mouvement de poussée sans charge.", niveau: "débutant", ordre: 2 },
+      { nom: "Floor press pieds relevés", description: "Jambes en table pour plus de stabilité du core.", niveau: "intermédiaire", ordre: 3 },
+    ],
+    erreurs: [
+      "Coudes complètement écartés (90°), contraignant pour les épaules.",
+      "Haltères qui cognent le sol brutalement.",
+      "Fesses qui se lèvent du sol.",
+    ],
+    videos: [v("dQw4w9WgXcQ", "Floor press — exécution", "WODLens", 42)],
+  }),
+  ex({
+    slug: "landmine-rotation",
+    nomEn: "Landmine Rotation",
+    nomFr: "Rotation à la landmine",
+    description:
+      "Une extrémité de la barre fixée au sol (landmine), tu tiens l'autre extrémité à deux mains devant la poitrine : tu fais pivoter le buste d'un côté à l'autre en gardant les hanches stables.",
+    difficulte: 2,
+    muscles: ["obliques", "gainage", "épaules"],
+    equipement: ["barre + landmine"],
+    alias: ["landmine", "landmine press"],
+    adaptations: [
+      { nom: "Rotation sans charge (mains vides)", description: "Même mouvement, bras tendus devant toi.", niveau: "débutant", ordre: 1 },
+      { nom: "Rotation assis", description: "Assis, tu tournes le buste : moins d'amplitude.", niveau: "débutant", ordre: 2 },
+      { nom: "Landmine press (développé)", description: "Tu pousses la barre vers le haut en tournant : variante.", niveau: "intermédiaire", ordre: 3 },
+    ],
+    erreurs: [
+      "Laisser les hanches tourner avec le buste (perte de stabilité).",
+      "Bras qui se plient et attirent la barre vers soi.",
+      "Amplitude trop grande qui fait perdre l'équilibre.",
+    ],
+    videos: [v("dQw4w9WgXcQ", "Landmine rotation — exécution", "WODLens", 40)],
+  }),
+  ex({
+    slug: "hanging-plank",
+    nomEn: "Hanging Plank",
+    nomFr: "Planche en suspension",
+    description:
+      "En suspension à la barre, tu ramènes les genoux à 90° (hanches et genoux fléchis) et tu tiens la position en gainant, comme une planche mais accroché.",
+    difficulte: 2,
+    muscles: ["abdominaux", "avant-bras", "fléchisseurs de hanche"],
+    equipement: ["barre de traction"],
+    alias: ["hanging plank", "plank suspendu"],
+    adaptations: [
+      { nom: "Hanging knee hold", description: "Genoux à 90°, tu tiens juste la position.", niveau: "débutant", ordre: 1 },
+      { nom: "Planche au sol", description: "Sur les avant-bras au sol, 30-45 s.", niveau: "débutant", ordre: 2 },
+      { nom: "Hanging leg raises lentes", description: "Jambes tendues qui montent lentement, en contrôle.", niveau: "intermédiaire", ordre: 3 },
+    ],
+    erreurs: [
+      "Épaules qui montent vers les oreilles au lieu de rester basses.",
+      "Dos creusé (hanches qui tombent en arrière).",
+      "Tenir en apnée : penser à respirer.",
+    ],
+    videos: [v("dQw4w9WgXcQ", "Hanging plank — exécution", "WODLens", 38)],
+  }),
+  ex({
+    slug: "goblet-squat",
+    nomEn: "Goblet Squat",
+    nomFr: "Squat avec kettlebell devant la poitrine",
+    description:
+      "Une kettlebell tenue verticalement contre la poitrine (par la « corne »), tu fais un squat complet en gardant les coudes rentrés et le buste droit.",
+    difficulte: 2,
+    muscles: ["quadriceps", "fessiers", "gainage"],
+    equipement: ["kettlebell"],
+    alias: ["KB goblet", "goblet", "KB goblet squat", "kettlebell goblet"],
+    adaptations: [
+      { nom: "Goblet squat sans poids", description: "Mains jointes devant la poitrine, squat au poids du corps.", niveau: "débutant", ordre: 1 },
+      { nom: "Squat sur box", description: "Descends jusqu'à toucher une box basse.", niveau: "débutant", ordre: 2 },
+      { nom: "Goblet squat tempo", description: "Descente en 3 s pour plus de contrôle.", niveau: "intermédiaire", ordre: 3 },
+    ],
+    erreurs: [
+      "Kettlebell qui s'écarte de la poitrine (coudes qui tombent).",
+      "Genoux qui rentrent à la remontée.",
+      "Talons qui se lèvent.",
+    ],
+    videos: [v("dQw4w9WgXcQ", "Goblet squat — exécution", "WODLens", 44)],
+  }),
+  ex({
+    slug: "ring-row",
+    nomEn: "Ring Row / Australian Pull-Up",
+    nomFr: "Row aux anneaux (traction australienne)",
+    description:
+      "Anneaux réglés bas, corps incliné sous les anneaux, talons au sol : tu tires ta poitrine vers les anneaux, coudes près du corps. C'est la « traction australienne », idéale pour débuter la traction.",
+    difficulte: 2,
+    muscles: ["dorsaux", "biceps", "postérieur de l'épaule"],
+    equipement: ["anneaux"],
+    alias: ["australian pull up", "australian row", "ring row", "traction australienne"],
+    adaptations: [
+      { nom: "Ring row anneaux plus hauts", description: "Corps plus vertical = plus facile.", niveau: "débutant", ordre: 1 },
+      { nom: "Ring row pieds sur box", description: "Pieds surélevés = corps plus horizontal = plus dur.", niveau: "intermédiaire", ordre: 2 },
+      { nom: "Traction à la barre (pull-up)", description: "La version suivante, quand la row est facile.", niveau: "intermédiaire", ordre: 3 },
+    ],
+    erreurs: [
+      "Tirer avec les bras en écartant les coudes (pas de traction du dos).",
+      "Hanches qui s'affaissent sous les anneaux.",
+      "Poitrine qui ne touche pas les anneaux.",
+    ],
+    videos: [v("dQw4w9WgXcQ", "Australian pull-up / ring row — exécution", "WODLens", 48)],
+  }),
 ];
 
 for (const e of EXERCICES) {

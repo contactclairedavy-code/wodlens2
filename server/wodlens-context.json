@@ -363,6 +363,74 @@
       "alias": [
         "V up"
       ]
+    },
+    {
+      "slug": "ab-wheel-rollout",
+      "nomEn": "Ab Wheel Rollout",
+      "nomFr": "Rollout à la roue abdominale",
+      "alias": [
+        "ab wheel",
+        "abwheel",
+        "rollout"
+      ]
+    },
+    {
+      "slug": "deadbug",
+      "nomEn": "Deadbug",
+      "nomFr": "Deadbug",
+      "alias": [
+        "dead bug"
+      ]
+    },
+    {
+      "slug": "floor-press",
+      "nomEn": "Dumbbell Floor Press",
+      "nomFr": "Développé couché au sol",
+      "alias": [
+        "floor press",
+        "DB floor press",
+        "dumbbell floor press"
+      ]
+    },
+    {
+      "slug": "landmine-rotation",
+      "nomEn": "Landmine Rotation",
+      "nomFr": "Rotation à la landmine",
+      "alias": [
+        "landmine",
+        "landmine press"
+      ]
+    },
+    {
+      "slug": "hanging-plank",
+      "nomEn": "Hanging Plank",
+      "nomFr": "Planche en suspension",
+      "alias": [
+        "hanging plank",
+        "plank suspendu"
+      ]
+    },
+    {
+      "slug": "goblet-squat",
+      "nomEn": "Goblet Squat",
+      "nomFr": "Squat avec kettlebell devant la poitrine",
+      "alias": [
+        "KB goblet",
+        "goblet",
+        "KB goblet squat",
+        "kettlebell goblet"
+      ]
+    },
+    {
+      "slug": "ring-row",
+      "nomEn": "Ring Row / Australian Pull-Up",
+      "nomFr": "Row aux anneaux (traction australienne)",
+      "alias": [
+        "australian pull up",
+        "australian row",
+        "ring row",
+        "traction australienne"
+      ]
     }
   ],
   "termes": [
